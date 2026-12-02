@@ -1,0 +1,36 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#023E8A" />
+  <title>Be Bodywise — Every Body Works Wonders</title>
+  <link rel="preconnect" href="https://i.mscwlns.co" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./quiz.css" />
+  <link rel="stylesheet" href="./journey.css" />
+  <link rel="stylesheet" href="./care.css" />
+</head>
+<body>
+  <div class="announcement"><span>Thoughtful care for every body</span><span class="announcement-note">Explore your everyday essentials <b>→</b></span></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Be Bodywise home"><span>be <b>bodywise</b></span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="#home" data-nav="home">Home</a><a href="#health" data-nav="health">Health &amp; Fitness</a><a href="#bodycare" data-nav="bodycare">Bodycare</a><a href="#haircare" data-nav="haircare">Haircare</a></nav>
+    <div class="header-actions"><button class="icon-btn search-trigger" aria-label="Search products" title="Search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 5 5"/></svg></button><button class="icon-btn account-trigger" aria-label="Account" title="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20c.5-4 3.1-6 7.2-6s6.7 2 7.2 6"/></svg></button><button class="icon-btn cart-trigger" aria-label="Open cart" title="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="cart-count">0</span></button><button class="menu-toggle" aria-label="Open navigation">☰</button></div>
+  </header>
+  <main id="app"></main>
+  <footer class="site-footer"><div class="footer-top"><div class="footer-brand"><a class="brand light" href="#home"><span>be <b>bodywise</b></span></a><p>Thoughtfully designed solutions for your health, body and everyday wellness.</p></div><div><h4>Explore</h4><a href="#health">Health &amp; Fitness</a><a href="#bodycare">Bodycare</a><a href="#haircare">Haircare</a></div><div><h4>About</h4><a href="https://bebodywise.com/about-us" target="_blank" rel="noreferrer">About Be Bodywise ↗</a><a href="https://bebodywise.com/contact-us" target="_blank" rel="noreferrer">Contact us ↗</a><a href="https://bebodywise.com/faqs" target="_blank" rel="noreferrer">FAQs ↗</a></div><div class="footer-note"><span class="eyebrow">BODYWISE, ALWAYS</span><p>Real care, made for real life.</p><a href="https://www.instagram.com/bebodywise/" target="_blank" rel="noreferrer">Instagram ↗</a></div></div><div class="footer-bottom"><span>© Be Bodywise demo · Independent portfolio project</span><span>Prices and product details may change. See official site for current information.</span></div></footer>
+  <div class="search-overlay" aria-hidden="true"><div class="search-panel"><div class="search-head"><span class="eyebrow">FIND YOUR ROUTINE</span><button class="close-search" aria-label="Close search">×</button></div><div class="search-input-wrap"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 5 5"/></svg><input class="search-input" type="search" placeholder="Search products, ingredients, concerns…" autocomplete="off"/><kbd>ESC</kbd></div><div class="search-results"></div></div></div>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <div id="journey-root"></div>
+  <script src="./app.js"></script>
+  <script src="./quiz-engine.js"></script>
+  <script src="./quiz-ui.js"></script>
+  <script src="./journey.js"></script>
+  <script src="./care-engine.js"></script>
+  <script src="./care-ui.js"></script>
+</body>
+</html>
