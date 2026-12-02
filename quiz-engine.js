@@ -29,8 +29,7 @@
       if(goals.includes('energy')) out.push(q('energy_followup','What best describes your energy or nutrition goal?',[['tired','I feel tired often'],['variety','My diet isn’t very varied'],['vegetarian','I’m vegetarian or vegan'],['iron_history','Heavy periods or low iron in the past']],{kind:'multi',max:4}));
       if(goals.includes('glow')) out.push(q('glow_followup','What are you hoping to support?',[['dull','Skin looks dull'],['tone','Uneven tone'],['nourishment','General skin nourishment']],{kind:'multi',max:3}));
       out.push(q('age','Which age group are you in?',[['under18','Under 18'],['adult','18 to 50'],['over50','Over 50']]));
-      out.push(q('pregnancy','Are you pregnant, breastfeeding or planning a pregnancy?', [['no','No'],['yes','Yes'],['unsure','Prefer not to say / not sure']]));
-      out.push(q('medical','Do you take prescription medicines or manage a medical condition? This includes kidney, thyroid, blood or digestive conditions and diabetes.',yn));
+      out.push(q('wellness_safety','Is there anything we should keep in mind before suggesting a supplement?',[['pregnancy','I am pregnant, breastfeeding or planning a pregnancy.'],['medication','I currently take prescription medication.'],['condition','I have an existing medical condition.'],['none','None of the above.'],['prefer','Prefer not to say.']],{kind:'multi',max:5,exclusive:['none','prefer'],help:'Choose all that apply. “None of the above” and “Prefer not to say” can’t be combined with other choices.'}));
       out.push(q('supplements','Are you already taking other supplements, such as calcium, iron, multivitamins or sleep aids?',[['no','No'],['yes','Yes'],['unsure','Not sure']]));
       if(a.supplements==='yes') out.push({key:'supplement_detail',title:'Which supplements are you currently taking?',kind:'text',required:true,placeholder:'List the product or ingredient names you know.'});
       out.push(q('allergy','Any known allergies or dietary needs, such as gelatin, nuts, soy, gluten or vegetarian-only?', [['no','No known allergies or dietary needs'],['yes','Yes'],['unsure','Not sure']]));
@@ -54,8 +53,6 @@
         out.push(q('wash_itch','Is the itching intense or persistent?',[['no','No'],['yes','Yes'],['unsure','Not sure']]));
         out.push(q('skin_reaction','Have you ever had a serious reaction to a skincare product, such as swelling, a severe rash, infection or wounds?',[['no','No'],['mild','Mild irritation only'],['yes','Yes, a serious reaction']]));
         out.push(q('salicylate_allergy','Do you have a known aspirin or salicylate allergy?',[['no','No'],['yes','Yes'],['unsure','Not sure']]));
-        out.push(q('body_pregnancy','Are you pregnant or planning a pregnancy?',[['no','No'],['yes','Yes'],['unsure','Not sure / prefer not to say']]));
-        out.push(q('body_breastfeeding','Are you breastfeeding?',[['no','No'],['yes','Yes'],['unsure','Not sure / prefer not to say']]));
         out.push(q('body_allergy','Do you have any known allergy to skincare ingredients or fragrance?',[['no','No known ingredient allergies'],['yes','Yes'],['unsure','Not sure']]));
         if(a.body_allergy==='yes') out.push({key:'body_allergy_detail',title:'Which ingredient or fragrance are you allergic to?',kind:'text',required:true,placeholder:'Enter only what you know; do not include personal details.'});
       }
@@ -68,8 +65,6 @@
         out.push(q('lotion_skin_status','Is your skin…?',[['none','None of these'],['mild_cracks','Mildly cracked'],['deep_cracks','Deeply cracked or bleeding'],['eczema','Affected by diagnosed or suspected eczema, psoriasis or dermatitis']]));
         out.push(q('lotion_sensitivity','How does your skin react to new products?',[['rarely','Rarely reacts'],['sometimes','Sometimes stings or goes red'],['very','Very sensitive']]));
         out.push(q('skin_reaction','Have you had a serious reaction to a skincare product before?',[['no','No'],['mild','Mild irritation only'],['yes','Yes, a serious reaction']]));
-        out.push(q('body_pregnancy','Are you pregnant or planning a pregnancy?',[['no','No'],['yes','Yes'],['unsure','Not sure / prefer not to say']]));
-        out.push(q('body_breastfeeding','Are you breastfeeding?',[['no','No'],['yes','Yes'],['unsure','Not sure / prefer not to say']]));
         out.push(q('body_allergy','Do you have any known allergy to skincare ingredients or fragrance?',[['no','No known ingredient allergies'],['yes','Yes'],['unsure','Not sure']]));
         if(a.body_allergy==='yes') out.push({key:'body_allergy_detail',title:'Which ingredient or fragrance are you allergic to?',kind:'text',required:true,placeholder:'Enter only what you know; do not include personal details.'});
         if(a.lotion_concern==='tone') out.push(q('tone_duration','Are the darker patches deep or long-standing?',[['no','No / not sure'],['yes','Yes']]));
@@ -112,7 +107,7 @@
         out.push(q('frizz_sensitive','Would you describe your scalp as sensitive?',[['no','No'],['yes','Yes'],['unsure','Not sure']]));
       }
       if(['growth','strength','frizz'].includes(concern)){
-        out.push(q('hair_pregnancy','Are you pregnant, breastfeeding or planning a pregnancy?',[['no','No'],['yes','Yes'],['unsure','Not sure / prefer not to say']]));
+        if(concern==='growth'&&(a.growth_applicator==='rollon'||a.growth_noticing==='parting'||a.growth_noticing==='hairline')) out.push(q('hair_rollon_pregnancy','Are you pregnant or breastfeeding? This check applies to the 25 ml roll-on.',[['no','No'],['yes','Yes'],['unsure','Prefer not to say / not sure']],{help:'The official product page includes specific guidance for this roll-on. We’ll show that guidance with your result.'}));
         out.push(q('hair_allergy','Do you have a known allergy to a hair product ingredient, fragrance, essential oil, nut or plant extract?',[['no','No known ingredient allergies'],['yes','Yes'],['unsure','Not sure']]));
         if(a.hair_allergy==='yes') out.push({key:'hair_allergy_detail',title:'Which ingredient or plant family are you allergic to?',kind:'text',required:true,placeholder:'List only what you know.'});
         out.push(q('hair_reaction','Have you ever had a serious reaction to a hair product, such as swelling, severe rash or infection?',[['no','No'],['mild','Mild irritation only'],['yes','Yes, a serious reaction']]));
@@ -129,8 +124,7 @@
     const a=s.answers||{};
     if(category==='health'){
       if(['under18'].includes(a.age)) return 'Supplements in this quiz are for adults. Please speak with a qualified doctor or pharmacist before starting a supplement.';
-      if(a.pregnancy==='yes'||a.pregnancy==='unsure') return 'Please check with a qualified doctor or pharmacist before starting a supplement during pregnancy, breastfeeding or while planning a pregnancy.';
-      if(a.medical==='yes'||a.medical==='unsure') return 'Please check with a qualified doctor or pharmacist before starting a supplement with prescription medicines or a medical condition.';
+      if((a.wellness_safety||[]).some(x=>['pregnancy','medication','condition','prefer'].includes(x))) return 'Please check with a qualified doctor or pharmacist before starting a supplement. This quiz cannot assess personal suitability when a medical consideration applies or you prefer not to share.';
       if(a.allergy==='yes'||a.allergy==='unsure') return 'Please check the current product label with a pharmacist before trying a gummy because of an allergy or dietary uncertainty.';
       return '';
     }
@@ -143,7 +137,6 @@
       if(a.wash_concern==='acne'&&a.acne_type==='deep') return 'Large, painful or deep lumps may need a dermatologist. Please seek professional guidance before trying a wash for them.';
       if(a.wash_itch==='yes'||a.wash_itch==='unsure') return 'Intense or persistent itching should be discussed with a doctor before trying a new body product.';
       if(a.salicylate_allergy==='yes'||a.salicylate_allergy==='unsure') return 'Please check with a doctor before using exfoliating products when a salicylate allergy is known or uncertain.';
-      if(a.body_pregnancy==='yes'||a.body_pregnancy==='unsure'||a.body_breastfeeding==='yes'||a.body_breastfeeding==='unsure') return 'Please check with a qualified healthcare professional before using active body products during pregnancy or breastfeeding.';
       if(a.body_allergy==='yes'||a.body_allergy==='unsure') return 'Please verify the full current ingredient label with a doctor or pharmacist before choosing a product because of an allergy or uncertainty.';
       return '';
     }
@@ -154,7 +147,6 @@
       if(a.hair_scalp_alarm==='yes'||a.hair_scalp_alarm==='unsure') return 'Please see a doctor or dermatologist before using a serum on a scalp that is infected, blistering, sore or may need medical attention.';
       if(a.growth_noticing==='patchy'||a.growth_duration==='sudden'||a.growth_scalp==='alarm'||a.strength_scalp==='irritated') return 'These symptoms may need a doctor or dermatologist. Please do not rely on a cosmetic serum alone.';
       if(a.growth_treatment==='yes'||a.growth_treatment==='unsure') return 'Please check with your doctor before adding a serum to prescription hair treatment or other strong scalp products.';
-      if(a.hair_pregnancy==='yes'||a.hair_pregnancy==='unsure') return 'Please check with a qualified healthcare professional before trying a hair serum during pregnancy, breastfeeding or while planning a pregnancy.';
       if(a.hair_allergy==='yes'||a.hair_allergy==='unsure') return 'Please verify the current full ingredient list with a doctor or pharmacist before trying a hair serum because of an allergy or uncertainty.';
       return '';
     }
@@ -171,6 +163,34 @@
     const p=productsById(catalog,id); if(!p) return null;
     const v=p.variants&&p.variants.find(x=>x.id===String(variant));
     return {id:p.id,variant:v?v.id:'',name:p.name,size:v?v.label:p.size,price:v?v.price:p.price,image:v&&v.image?v.image:p.image,slug:p.slug,category:p.category};
+  }
+  function personalizeReason(item,category,a){
+    const parts=[];
+    if(category==='health'){
+      const goal=(a.goals||[]).map(x=>({bones:'bone and joint support',sleep:'winding down or sleep routine',energy:'everyday energy and nutrition',glow:'skin nourishment'}[x])).filter(Boolean);
+      if(goal.length)parts.push('You selected '+goal.join(' and ')+'.');
+      const followups=[...(a.bone_followup||[]),...(a.sleep_followup||[]),...(a.energy_followup||[]),...(a.glow_followup||[])];
+      if(followups.length)parts.push('Your answers also included '+followups.map(x=>({dairy:'getting less calcium from dairy',sun:'spending little time outdoors',falling:'trouble falling asleep',waking:'waking at night',stress:'feeling tense at night',tired:'often feeling tired',variety:'wanting more variety in your diet',vegetarian:'a vegetarian or vegan diet',dull:'dull-looking skin',tone:'uneven tone',nourishment:'general skin nourishment'}[x]||'your selected goal')).join(' and ')+'.');
+    } else if(category==='bodycare'){
+      const isWash=(a.branch||'')==='wash';
+      const concern=isWash?({acne:'body acne',marks:'dark marks after spots',tan:'tan or dullness',bumps:'rough bumps',dry:'dry or flaky skin'}[a.wash_concern]):({dryness:'dryness',very_dry:'very dry rough areas',bumps:'rough bumps',tone:'uneven tone or marks',muscles:'post-activity comfort'}[a.lotion_concern]);
+      const skin=a[isWash?'wash_skin':'lotion_skin'];
+      if(concern)parts.push('You mentioned '+concern+(skin?' and '+skin+' skin':'')+'.');
+      const sensitivity=a[isWash?'wash_sensitivity':'lotion_sensitivity'];
+      if(sensitivity==='sometimes'||sensitivity==='very')parts.push('You also said your skin can react to new products, so the recommendation takes that into account.');
+      if(!isWash&&a.lotion_area)parts.push('You plan to use it on '+({whole:'your whole body',limbs:'your arms and legs',spot:'specific rough areas'}[a.lotion_area]||'the area you selected')+'.');
+    } else if(category==='haircare'){
+      const concern=({growth:'thinning or shedding',strength:'breakage or weaker strands',frizz:'frizz or rough lengths'}[a.hair_concern]);
+      if(concern)parts.push('You mentioned '+concern+'.');
+      if(a.hair_type)parts.push('Your hair type is '+a.hair_type+'.');
+      if(a.strand)parts.push('You described your strands as '+a.strand+'.');
+      const issue=({breakage:'breakage',weak:'weakness',rough:'dry roughness',fine:'fine hair'}[a.strength_issue]);
+      if(issue)parts.push('You called out '+issue+' as a focus.');
+      const causes=(a.frizz_cause||[]).filter(x=>x!=='unsure');
+      if(causes.length)parts.push('You also selected '+causes.join(' and ')+' as contributing to the concern.');
+      if(a.growth_applicator&&a.growth_applicator!=='no_pref')parts.push('The selected '+(a.growth_applicator==='rollon'?'roll-on':'dropper')+' format reflects your application preference.');
+    }
+    return parts.length?item.reason+' '+parts.join(' '):item.reason;
   }
   function familyId(id){return ({'hair-growth-25':'hair-growth','hair-growth-50':'hair-growth','strength-serum-50':'strength-serum','strength-serum-100':'strength-serum'}[id]||id);}
   function chooseHealth(s,catalog){
@@ -302,7 +322,12 @@
       if(id) matched.push({id,variant,reason});
     }
     const hairSensitive=category==='haircare'&&[a.growth_sensitive,a.strength_sensitive,a.frizz_sensitive].some(x=>x&&x!=='no');
-    matched=matched.map(x=>({...x,showIngredients:hairSensitive,product:productMatch(catalog,x.id,x.variant)})).filter(x=>x.product);
+    matched=matched.map(x=>({...x,reason:personalizeReason(x,category,a),showIngredients:hairSensitive,product:productMatch(catalog,x.id,x.variant)})).filter(x=>x.product);
+    if(category==='bodycare'&&matched.length)cautions.push('The official listings do not provide pregnancy or breastfeeding suitability guidance for these products. If relevant, check with a qualified professional before use.');
+    if(category==='haircare'&&matched.length){
+      if(matched.some(x=>x.id==='hair-growth-25')&&(a.hair_rollon_pregnancy==='yes'||a.hair_rollon_pregnancy==='unsure')) cautions.push('The official 25 ml roll-on page states its pregnancy and breastfeeding guidance. Read the current product information and ask a qualified professional about your individual circumstances or allergies.');
+      else if(matched.some(x=>x.id!=='hair-growth-25'))cautions.push('Pregnancy and breastfeeding suitability is not stated for this selected product on its official listing. If relevant, ask a qualified professional before use.');
+    }
     if(!matched.length) return noMatch(s,catalog,cautions.join(' '));
     const original=productMatch(catalog,s.productId,s.variant);
     let type='good';
